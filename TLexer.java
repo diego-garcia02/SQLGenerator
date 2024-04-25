@@ -1,4 +1,4 @@
-// $ANTLR 3.5.2 T.g 2024-04-24 18:47:45
+// $ANTLR 3.5.2 T.g 2024-04-24 20:00:34
 package sqlgenerator;
 import org.antlr.runtime.*;
 import java.util.Stack;
@@ -40,8 +40,8 @@ public class TLexer extends Lexer {
 		try {
 			int _type = TERMINAR;
 			int _channel = DEFAULT_TOKEN_CHANNEL;
-			// T.g:75:11: ( 'terminar' )
-			// T.g:75:13: 'terminar'
+			// T.g:77:11: ( 'terminar' )
+			// T.g:77:13: 'terminar'
 			{
 			match("terminar"); 
 
@@ -61,8 +61,8 @@ public class TLexer extends Lexer {
 		try {
 			int _type = NUMERICO;
 			int _channel = DEFAULT_TOKEN_CHANNEL;
-			// T.g:76:11: ( 'numerico' )
-			// T.g:76:13: 'numerico'
+			// T.g:78:11: ( 'numerico' )
+			// T.g:78:13: 'numerico'
 			{
 			match("numerico"); 
 
@@ -82,8 +82,8 @@ public class TLexer extends Lexer {
 		try {
 			int _type = ALFABETICO;
 			int _channel = DEFAULT_TOKEN_CHANNEL;
-			// T.g:77:11: ( 'alfabetico' )
-			// T.g:77:13: 'alfabetico'
+			// T.g:79:11: ( 'alfabetico' )
+			// T.g:79:13: 'alfabetico'
 			{
 			match("alfabetico"); 
 
@@ -103,8 +103,8 @@ public class TLexer extends Lexer {
 		try {
 			int _type = FECHA;
 			int _channel = DEFAULT_TOKEN_CHANNEL;
-			// T.g:78:11: ( 'fecha' )
-			// T.g:78:13: 'fecha'
+			// T.g:80:11: ( 'fecha' )
+			// T.g:80:13: 'fecha'
 			{
 			match("fecha"); 
 
@@ -124,8 +124,8 @@ public class TLexer extends Lexer {
 		try {
 			int _type = TABLA;
 			int _channel = DEFAULT_TOKEN_CHANNEL;
-			// T.g:79:7: ( 'tabla' )
-			// T.g:79:9: 'tabla'
+			// T.g:81:7: ( 'tabla' )
+			// T.g:81:9: 'tabla'
 			{
 			match("tabla"); 
 
@@ -145,8 +145,8 @@ public class TLexer extends Lexer {
 		try {
 			int _type = COMENZAR;
 			int _channel = DEFAULT_TOKEN_CHANNEL;
-			// T.g:80:9: ( 'comenzar' )
-			// T.g:80:11: 'comenzar'
+			// T.g:82:9: ( 'comenzar' )
+			// T.g:82:11: 'comenzar'
 			{
 			match("comenzar"); 
 
@@ -166,8 +166,8 @@ public class TLexer extends Lexer {
 		try {
 			int _type = FINALIZAR;
 			int _channel = DEFAULT_TOKEN_CHANNEL;
-			// T.g:81:11: ( 'finalizar' )
-			// T.g:81:13: 'finalizar'
+			// T.g:83:11: ( 'finalizar' )
+			// T.g:83:13: 'finalizar'
 			{
 			match("finalizar"); 
 
@@ -187,8 +187,8 @@ public class TLexer extends Lexer {
 		try {
 			int _type = UTILIZAR;
 			int _channel = DEFAULT_TOKEN_CHANNEL;
-			// T.g:82:11: ( 'utilizar' )
-			// T.g:82:13: 'utilizar'
+			// T.g:84:11: ( 'utilizar' )
+			// T.g:84:13: 'utilizar'
 			{
 			match("utilizar"); 
 
@@ -208,8 +208,8 @@ public class TLexer extends Lexer {
 		try {
 			int _type = CONSTRUIR;
 			int _channel = DEFAULT_TOKEN_CHANNEL;
-			// T.g:83:11: ( 'construir' )
-			// T.g:83:13: 'construir'
+			// T.g:85:11: ( 'construir' )
+			// T.g:85:13: 'construir'
 			{
 			match("construir"); 
 
@@ -229,8 +229,8 @@ public class TLexer extends Lexer {
 		try {
 			int _type = ID;
 			int _channel = DEFAULT_TOKEN_CHANNEL;
-			// T.g:84:7: ( ( 'a' .. 'z' | 'A' .. 'Z' | '_' ) ( 'a' .. 'z' | 'A' .. 'Z' | '0' .. '9' | '_' )* )
-			// T.g:84:9: ( 'a' .. 'z' | 'A' .. 'Z' | '_' ) ( 'a' .. 'z' | 'A' .. 'Z' | '0' .. '9' | '_' )*
+			// T.g:86:7: ( ( 'a' .. 'z' | 'A' .. 'Z' | '_' ) ( 'a' .. 'z' | 'A' .. 'Z' | '0' .. '9' | '_' )* )
+			// T.g:86:9: ( 'a' .. 'z' | 'A' .. 'Z' | '_' ) ( 'a' .. 'z' | 'A' .. 'Z' | '0' .. '9' | '_' )*
 			{
 			if ( (input.LA(1) >= 'A' && input.LA(1) <= 'Z')||input.LA(1)=='_'||(input.LA(1) >= 'a' && input.LA(1) <= 'z') ) {
 				input.consume();
@@ -240,7 +240,7 @@ public class TLexer extends Lexer {
 				recover(mse);
 				throw mse;
 			}
-			// T.g:84:33: ( 'a' .. 'z' | 'A' .. 'Z' | '0' .. '9' | '_' )*
+			// T.g:86:33: ( 'a' .. 'z' | 'A' .. 'Z' | '0' .. '9' | '_' )*
 			loop1:
 			while (true) {
 				int alt1=2;
@@ -285,10 +285,10 @@ public class TLexer extends Lexer {
 		try {
 			int _type = WS;
 			int _channel = DEFAULT_TOKEN_CHANNEL;
-			// T.g:85:6: ( ( ' ' | '\\n' | '\\t' | '\\r' )+ )
-			// T.g:85:7: ( ' ' | '\\n' | '\\t' | '\\r' )+
+			// T.g:87:6: ( ( ' ' | '\\n' | '\\t' | '\\r' )+ )
+			// T.g:87:7: ( ' ' | '\\n' | '\\t' | '\\r' )+
 			{
-			// T.g:85:7: ( ' ' | '\\n' | '\\t' | '\\r' )+
+			// T.g:87:7: ( ' ' | '\\n' | '\\t' | '\\r' )+
 			int cnt2=0;
 			loop2:
 			while (true) {

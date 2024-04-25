@@ -7,6 +7,16 @@ import java.util.List;
 
 @members{   List <Tabla> tablas = new ArrayList<Tabla>();  
              Tabla tablaActual = null;
+       
+        public void displayRecognitionException(String[] tokenNames, RecognitionException e){
+            String hdr = getErrorHeader(e);
+            String msg = getErrorMessage(e,tokenNames);
+            salida.append("Fijate!!! "+hdr+" "+msg);
+        }
+       
+        
+
+      
 }
 
 inicio :  construir utilizar tabla+ terminar;
@@ -33,7 +43,7 @@ tabla    : TABLA ID COMENZAR
                    }
              campo+ 
              FINALIZAR  {
-                     System.out.println("   );   "); 
+                     salida.append("   );   "); 
                   };
 
 campo   : ID  (t=NUMERICO | t=ALFABETICO | t=FECHA) 

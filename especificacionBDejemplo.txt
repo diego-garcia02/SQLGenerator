@@ -1,0 +1,16 @@
+construir fruteria
+utilizar fruteria
+  tabla frutas
+    comenzar
+       precio numerico
+       nombre alfabetico
+       caducidad fecha
+       categoria alfabetico
+    finalizar
+  tabla verduras
+    comenzar
+      nombre alfabetico
+      precio numerico
+      nutrientes alfabetico
+    finalizar
+terminar

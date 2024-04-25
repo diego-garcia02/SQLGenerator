@@ -1,4 +1,4 @@
-// $ANTLR 3.5.2 T.g 2024-04-24 18:47:45
+// $ANTLR 3.5.2 T.g 2024-04-24 20:00:33
 package sqlgenerator;
 import java.util.ArrayList;
 import java.util.List;
@@ -11,7 +11,6 @@ import java.util.ArrayList;
 
 @SuppressWarnings("all")
 public class TParser extends Parser {
-        private javax.swing.JTextArea salida;
 	public static final String[] tokenNames = new String[] {
 		"<invalid>", "<EOR>", "<DOWN>", "<UP>", "ALFABETICO", "COMENZAR", "CONSTRUIR", 
 		"FECHA", "FINALIZAR", "ID", "NUMERICO", "TABLA", "TERMINAR", "UTILIZAR", 
@@ -51,14 +50,22 @@ public class TParser extends Parser {
 	   List <Tabla> tablas = new ArrayList<Tabla>();  
 	             Tabla tablaActual = null;
 
+	private javax.swing.JTextArea salida;
+        private javax.swing.JTextArea salidaErrores;
 
-
+        
+        public void setSalida(javax.swing.JTextArea _salida){
+            salida = _salida;
+        }
+        public void setSalidaErrores(javax.swing.JTextArea _salidaErrores){
+            salidaErrores = _salidaErrores;
+        }
 	// $ANTLR start "inicio"
-	// T.g:12:1: inicio : construir utilizar ( tabla )+ terminar ;
+	// T.g:14:1: inicio : construir utilizar ( tabla )+ terminar ;
 	public final void inicio() throws RecognitionException {
 		try {
-			// T.g:12:8: ( construir utilizar ( tabla )+ terminar )
-			// T.g:12:11: construir utilizar ( tabla )+ terminar
+			// T.g:14:8: ( construir utilizar ( tabla )+ terminar )
+			// T.g:14:11: construir utilizar ( tabla )+ terminar
 			{
 			pushFollow(FOLLOW_construir_in_inicio22);
 			construir();
@@ -68,7 +75,7 @@ public class TParser extends Parser {
 			utilizar();
 			state._fsp--;
 
-			// T.g:12:30: ( tabla )+
+			// T.g:14:30: ( tabla )+
 			int cnt1=0;
 			loop1:
 			while (true) {
@@ -80,7 +87,7 @@ public class TParser extends Parser {
 
 				switch (alt1) {
 				case 1 :
-					// T.g:12:30: tabla
+					// T.g:14:30: tabla
 					{
 					pushFollow(FOLLOW_tabla_in_inicio26);
 					tabla();
@@ -117,13 +124,13 @@ public class TParser extends Parser {
 
 
 	// $ANTLR start "construir"
-	// T.g:14:1: construir : CONSTRUIR ID ;
+	// T.g:16:1: construir : CONSTRUIR ID ;
 	public final void construir() throws RecognitionException {
 		Token ID1=null;
 
 		try {
-			// T.g:14:11: ( CONSTRUIR ID )
-			// T.g:14:13: CONSTRUIR ID
+			// T.g:16:11: ( CONSTRUIR ID )
+			// T.g:16:13: CONSTRUIR ID
 			{
 			match(input,CONSTRUIR,FOLLOW_CONSTRUIR_in_construir37); 
 			ID1=(Token)match(input,ID,FOLLOW_ID_in_construir39); 
@@ -144,13 +151,13 @@ public class TParser extends Parser {
 
 
 	// $ANTLR start "utilizar"
-	// T.g:16:1: utilizar : UTILIZAR ID ;
+	// T.g:18:1: utilizar : UTILIZAR ID ;
 	public final void utilizar() throws RecognitionException {
 		Token ID2=null;
 
 		try {
-			// T.g:16:13: ( UTILIZAR ID )
-			// T.g:16:15: UTILIZAR ID
+			// T.g:18:13: ( UTILIZAR ID )
+			// T.g:18:15: UTILIZAR ID
 			{
 			match(input,UTILIZAR,FOLLOW_UTILIZAR_in_utilizar53); 
 			ID2=(Token)match(input,ID,FOLLOW_ID_in_utilizar56); 
@@ -171,13 +178,13 @@ public class TParser extends Parser {
 
 
 	// $ANTLR start "tabla"
-	// T.g:21:1: tabla : TABLA ID COMENZAR ( campo )+ FINALIZAR ;
+	// T.g:23:1: tabla : TABLA ID COMENZAR ( campo )+ FINALIZAR ;
 	public final void tabla() throws RecognitionException {
 		Token ID3=null;
 
 		try {
-			// T.g:21:10: ( TABLA ID COMENZAR ( campo )+ FINALIZAR )
-			// T.g:21:12: TABLA ID COMENZAR ( campo )+ FINALIZAR
+			// T.g:23:10: ( TABLA ID COMENZAR ( campo )+ FINALIZAR )
+			// T.g:23:12: TABLA ID COMENZAR ( campo )+ FINALIZAR
 			{
 			match(input,TABLA,FOLLOW_TABLA_in_tabla72); 
 			ID3=(Token)match(input,ID,FOLLOW_ID_in_tabla74); 
@@ -194,7 +201,7 @@ public class TParser extends Parser {
 			                        tablaActual = t;
 			                     //
 			                   
-			// T.g:34:14: ( campo )+
+			// T.g:36:14: ( campo )+
 			int cnt2=0;
 			loop2:
 			while (true) {
@@ -206,7 +213,7 @@ public class TParser extends Parser {
 
 				switch (alt2) {
 				case 1 :
-					// T.g:34:14: campo
+					// T.g:36:14: campo
 					{
 					pushFollow(FOLLOW_campo_in_tabla111);
 					campo();
@@ -243,17 +250,17 @@ public class TParser extends Parser {
 
 
 	// $ANTLR start "campo"
-	// T.g:39:1: campo : ID (t= NUMERICO |t= ALFABETICO |t= FECHA ) ;
+	// T.g:41:1: campo : ID (t= NUMERICO |t= ALFABETICO |t= FECHA ) ;
 	public final void campo() throws RecognitionException {
 		Token t=null;
 		Token ID4=null;
 
 		try {
-			// T.g:39:9: ( ID (t= NUMERICO |t= ALFABETICO |t= FECHA ) )
-			// T.g:39:11: ID (t= NUMERICO |t= ALFABETICO |t= FECHA )
+			// T.g:41:9: ( ID (t= NUMERICO |t= ALFABETICO |t= FECHA ) )
+			// T.g:41:11: ID (t= NUMERICO |t= ALFABETICO |t= FECHA )
 			{
 			ID4=(Token)match(input,ID,FOLLOW_ID_in_campo141); 
-			// T.g:39:15: (t= NUMERICO |t= ALFABETICO |t= FECHA )
+			// T.g:41:15: (t= NUMERICO |t= ALFABETICO |t= FECHA )
 			int alt3=3;
 			switch ( input.LA(1) ) {
 			case NUMERICO:
@@ -278,19 +285,19 @@ public class TParser extends Parser {
 			}
 			switch (alt3) {
 				case 1 :
-					// T.g:39:16: t= NUMERICO
+					// T.g:41:16: t= NUMERICO
 					{
 					t=(Token)match(input,NUMERICO,FOLLOW_NUMERICO_in_campo147); 
 					}
 					break;
 				case 2 :
-					// T.g:39:29: t= ALFABETICO
+					// T.g:41:29: t= ALFABETICO
 					{
 					t=(Token)match(input,ALFABETICO,FOLLOW_ALFABETICO_in_campo153); 
 					}
 					break;
 				case 3 :
-					// T.g:39:44: t= FECHA
+					// T.g:41:44: t= FECHA
 					{
 					t=(Token)match(input,FECHA,FOLLOW_FECHA_in_campo159); 
 					}
@@ -331,11 +338,11 @@ public class TParser extends Parser {
 
 
 	// $ANTLR start "terminar"
-	// T.g:59:1: terminar : TERMINAR ;
+	// T.g:61:1: terminar : TERMINAR ;
 	public final void terminar() throws RecognitionException {
 		try {
-			// T.g:59:11: ( TERMINAR )
-			// T.g:59:13: TERMINAR
+			// T.g:61:11: ( TERMINAR )
+			// T.g:61:13: TERMINAR
 			{
 			match(input,TERMINAR,FOLLOW_TERMINAR_in_terminar189); 
 
@@ -367,9 +374,7 @@ public class TParser extends Parser {
 	// $ANTLR end "terminar"
 
 	// Delegated rules
-        public void setSalida(javax.swing.JTextArea _salida){
-            salida = _salida;
-        }
+
 
 
 	public static final BitSet FOLLOW_construir_in_inicio22 = new BitSet(new long[]{0x0000000000002000L});

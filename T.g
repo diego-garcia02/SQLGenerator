@@ -1,0 +1,86 @@
+grammar T;
+
+@header {
+import java.util.ArrayList;
+import java.util.List;
+}
+
+@members{   List <Tabla> tablas = new ArrayList<Tabla>();  
+             Tabla tablaActual = null;
+}
+
+inicio :  construir utilizar tabla+ terminar;
+
+construir : CONSTRUIR ID {salida.append("CREATE DATABASE "+$ID.text+"\n");}; 
+
+utilizar    : UTILIZAR  ID {salida.append("USE DATABASE "+$ID.text+"\n"); };
+
+// tabla : TABLA ID COMENZAR {} campo+ FINALIZAR {};
+
+
+tabla    : TABLA ID COMENZAR
+                  { 
+      salida.append("CREATE TABLE "+$ID.text+"\n" );       
+                    //código para generar SQL
+      salida.append(" ("+$ID.text+"_key INTEGER AUTOINCREMENT NOT NULL\n"); 
+                     //código para crear estructura de datos
+      
+                        Tabla t = new Tabla();
+                        t.nombre =$ID.text;
+                        tablas.add(t);
+                        tablaActual = t;
+                     //
+                   }
+             campo+ 
+             FINALIZAR  {
+                     System.out.println("   );   "); 
+                  };
+
+campo   : ID  (t=NUMERICO | t=ALFABETICO | t=FECHA) 
+                { //aquí hay que agregar código para generar SQL
+
+                  if($t.text.equals("letras")){
+                     salida.append(", "+$ID.text + " VARCHAR(300)\n" ); 
+                  }else if($t.text.equals("numeros")){
+                    salida.append(", "+$ID.text + " DOUBLE\n" ); 
+                  }else{    
+                    salida.append(", "+$ID.text+  " DATE\n" );                 
+                  }                     
+                    
+                 
+                 //el que sigue es código para crear estructura de datos
+                  Atributo a  = new Atributo();
+                      a.nombreAtributo = $ID.text;
+                      a.tipoAtributo = $t.text;
+                  tablaActual.atributos.add(a);
+                };
+
+
+terminar  : TERMINAR {
+              for (int i=0; i<tablas.size(); i++)
+                   { 
+                     System.out.println("\nTabla: "+tablas.get(i).nombre);
+
+                     List <Atributo> atribs= tablas.get(i).atributos;
+
+                     for (int j=0; j<atribs.size(); j++)
+                          {  
+                    System.out.print("**Atributo:  "+atribs.get(j).nombreAtributo);
+                     System.out.println(" \t**TipoAtrib: "+atribs.get(j).tipoAtributo);
+                           }
+                    }
+
+                };
+
+TERMINAR  : 'terminar';
+NUMERICO  : 'numerico';
+ALFABETICO: 'alfabetico';
+FECHA     : 'fecha'  ;
+TABLA : 'tabla'  ;
+COMENZAR: 'comenzar' ;
+FINALIZAR : 'finalizar'    ;
+UTILIZAR  : 'utilizar'   ;
+CONSTRUIR : 'construir'  ;
+ID    : ('a'..'z'|'A'..'Z'|'_') ('a'..'z'|'A'..'Z'|'0'..'9'|'_')* ;  
+WS   :(' ' | '\n' | '\t' | '\r')+   {$channel=HIDDEN; } ;  
+

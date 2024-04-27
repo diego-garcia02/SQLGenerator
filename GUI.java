@@ -14,6 +14,9 @@ import java.util.logging.Logger;
 import javax.imageio.ImageIO;
 import javax.swing.BorderFactory;
 import javax.swing.ImageIcon;
+import javax.swing.JButton;
+import javax.swing.plaf.ScrollBarUI;
+import javax.swing.plaf.basic.BasicScrollBarUI;
 import org.antlr.runtime.ANTLRInputStream;
 import org.antlr.runtime.CommonTokenStream;
 import org.antlr.runtime.RecognitionException;
@@ -27,7 +30,41 @@ public class GUI extends javax.swing.JFrame {
      * Creates new form GUI
      */
     public GUI() {
+       
+       
         initComponents();
+        jScrollPane1.getHorizontalScrollBar().setUI(new BasicScrollBarUI(){
+            @Override 
+             protected void configureScrollBarColors() {
+                this.thumbColor = new Color(204,204,204);
+    }
+        });
+        jScrollPane2.getHorizontalScrollBar().setUI(new BasicScrollBarUI(){
+            @Override 
+             protected void configureScrollBarColors() {
+                this.thumbColor = new Color(204,204,204);
+    }
+        });
+         jScrollPane1.getVerticalScrollBar().setUI(new BasicScrollBarUI(){
+            @Override 
+             protected void configureScrollBarColors() {
+                this.thumbColor = new Color(204,204,204);
+    }
+        });
+        jScrollPane2.getVerticalScrollBar().setUI(new BasicScrollBarUI(){
+            @Override 
+             protected void configureScrollBarColors() {
+                this.thumbColor = new Color(204,204,204);
+    }
+        });
+        jScrollPane4.getVerticalScrollBar().setUI(new BasicScrollBarUI(){
+            @Override 
+             protected void configureScrollBarColors() {
+                this.thumbColor = new Color(204,204,204);
+    }
+        });
+        this.getContentPane().setBackground(new Color(204,204,204));
+        
     }
 
     /**
@@ -48,66 +85,81 @@ public class GUI extends javax.swing.JFrame {
         jLabel1 = new javax.swing.JLabel();
         jScrollPane4 = new javax.swing.JScrollPane();
         displayError = new javax.swing.JTextArea();
-        jButton1 = new javax.swing.JButton();
-        jButton2 = new javax.swing.JButton();
+        compileButton = new javax.swing.JButton();
+        executeButton = new javax.swing.JButton();
 
         jTextArea3.setColumns(20);
         jTextArea3.setRows(5);
         jScrollPane3.setViewportView(jTextArea3);
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
+        setBackground(new java.awt.Color(153, 153, 153));
+
+        jScrollPane1.getHorizontalScrollBar().setBackground(new Color(204,204,204));
 
         taEntrada.setColumns(20);
         taEntrada.setRows(5);
-        taEntrada.setBorder(BorderFactory.createLineBorder(Color.CYAN,5));
+        taEntrada.setBorder(new javax.swing.border.SoftBevelBorder(javax.swing.border.BevelBorder.RAISED, new java.awt.Color(153, 153, 153), new java.awt.Color(153, 153, 153), new java.awt.Color(153, 153, 153), new java.awt.Color(153, 153, 153)));
+        //taEntrada.setBorder(BorderFactory.createLineBorder(new Color(160,82,45),5));
         jScrollPane1.setViewportView(taEntrada);
 
-        taSalida.setBorder(BorderFactory.createLineBorder(Color.CYAN,5));
+        //taSalida.setBorder(BorderFactory.createLineBorder(new Color(160,82,45),5));
         taSalida.setEditable(false);
         taSalida.setColumns(20);
         taSalida.setRows(5);
+        taSalida.setBorder(new javax.swing.border.SoftBevelBorder(javax.swing.border.BevelBorder.RAISED, new java.awt.Color(153, 153, 153), new java.awt.Color(153, 153, 153), new java.awt.Color(153, 153, 153), new java.awt.Color(153, 153, 153)));
         jScrollPane2.setViewportView(taSalida);
 
+        jLabel1.setFont(new java.awt.Font("Showcard Gothic", 0, 12)); // NOI18N
         jLabel1.setText("Errores");
 
-        displayError.setBorder(BorderFactory.createLineBorder(Color.CYAN,5));
+        //displayError.setBorder(BorderFactory.createLineBorder(new Color(160,82,45),5));
         displayError.setEditable(false);
+        displayError.setForeground(Color.RED);
         displayError.setColumns(20);
         displayError.setRows(5);
+        displayError.setBorder(new javax.swing.border.SoftBevelBorder(javax.swing.border.BevelBorder.RAISED, new java.awt.Color(153, 153, 153), new java.awt.Color(153, 153, 153), new java.awt.Color(153, 153, 153), new java.awt.Color(153, 153, 153)));
         jScrollPane4.setViewportView(displayError);
 
-        jButton1.setText("Compilar");
+        compileButton.setBackground(new java.awt.Color(204, 204, 204));
+        compileButton.setFont(new java.awt.Font("Showcard Gothic", 0, 12)); // NOI18N
+        compileButton.setText("Compilar");
+        compileButton.setBorder(javax.swing.BorderFactory.createBevelBorder(javax.swing.border.BevelBorder.RAISED));
         try {
             ImageIcon icon = new ImageIcon("C:\\LyAII\\Unidad 2\\engranajes.png");
             Image img = icon.getImage().getScaledInstance(50,50, Image.SCALE_DEFAULT);
-            jButton1.setIcon(new ImageIcon(img));
+            compileButton.setIcon(new ImageIcon(img));
         } catch (Exception ex) {
             System.out.println(ex);
         }
-        jButton1.setMargin(new Insets(0,0,0,0));
-        jButton1.addMouseListener(new java.awt.event.MouseAdapter() {
+        compileButton.setMargin(new Insets(0,0,0,0));
+        compileButton.addMouseListener(new java.awt.event.MouseAdapter() {
             public void mouseClicked(java.awt.event.MouseEvent evt) {
-                jButton1MouseClicked(evt);
+                compileButtonMouseClicked(evt);
             }
         });
-        jButton1.addActionListener(new java.awt.event.ActionListener() {
+        compileButton.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
-                jButton1ActionPerformed(evt);
+                compileButtonActionPerformed(evt);
             }
         });
 
-        jButton2.setText("Ejecutar");
+        executeButton.setEnabled(false);
+        executeButton.setBackground(new java.awt.Color(204, 204, 204));
+        executeButton.setFont(new java.awt.Font("Showcard Gothic", 0, 12)); // NOI18N
+        executeButton.setText("Ejecutar");
+        executeButton.setBorder(javax.swing.BorderFactory.createBevelBorder(javax.swing.border.BevelBorder.RAISED));
         try {
             ImageIcon icon = new ImageIcon("C:\\LyAII\\Unidad 2\\basedatos.png");
             Image img = icon.getImage().getScaledInstance(50,50, Image.SCALE_DEFAULT);
-            jButton2.setIcon(new ImageIcon(img));
+            executeButton.setIcon(new ImageIcon(img));
         } catch (Exception ex) {
             System.out.println(ex);
         }
-        jButton2.setMargin(new Insets(0,0,0,0));
-        jButton2.addActionListener(new java.awt.event.ActionListener() {
+        executeButton.setMargin(new Insets(0,0,0,0));
+        executeButton.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
-                jButton2ActionPerformed(evt);
+                executeButtonActionPerformed(evt);
             }
         });
 
@@ -120,7 +172,7 @@ public class GUI extends javax.swing.JFrame {
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
                     .addGroup(javax.swing.GroupLayout.Alignment.LEADING, layout.createSequentialGroup()
                         .addComponent(jLabel1)
-                        .addContainerGap(503, Short.MAX_VALUE))
+                        .addContainerGap(485, Short.MAX_VALUE))
                     .addGroup(layout.createSequentialGroup()
                         .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
                             .addComponent(jScrollPane4)
@@ -128,8 +180,8 @@ public class GUI extends javax.swing.JFrame {
                                 .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 167, javax.swing.GroupLayout.PREFERRED_SIZE)
                                 .addGap(18, 18, 18)
                                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                                    .addComponent(jButton1, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                                    .addComponent(jButton2, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+                                    .addComponent(compileButton, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                                    .addComponent(executeButton, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
                                 .addGap(18, 18, 18)
                                 .addComponent(jScrollPane2, javax.swing.GroupLayout.PREFERRED_SIZE, 194, javax.swing.GroupLayout.PREFERRED_SIZE)))
                         .addGap(17, 17, 17))))
@@ -142,9 +194,9 @@ public class GUI extends javax.swing.JFrame {
                     .addComponent(jScrollPane2)
                     .addComponent(jScrollPane1)
                     .addGroup(layout.createSequentialGroup()
-                        .addComponent(jButton1, javax.swing.GroupLayout.PREFERRED_SIZE, 93, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addComponent(compileButton, javax.swing.GroupLayout.PREFERRED_SIZE, 93, javax.swing.GroupLayout.PREFERRED_SIZE)
                         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
-                        .addComponent(jButton2, javax.swing.GroupLayout.DEFAULT_SIZE, 93, Short.MAX_VALUE)))
+                        .addComponent(executeButton, javax.swing.GroupLayout.DEFAULT_SIZE, 93, Short.MAX_VALUE)))
                 .addGap(18, 18, 18)
                 .addComponent(jLabel1)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
@@ -153,17 +205,20 @@ public class GUI extends javax.swing.JFrame {
         );
 
         pack();
+        setLocationRelativeTo(null);
     }// </editor-fold>//GEN-END:initComponents
 
-    private void jButton2ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton2ActionPerformed
-        // TODO add your handling code here:
-    }//GEN-LAST:event_jButton2ActionPerformed
+    private void executeButtonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_executeButtonActionPerformed
+       
+    }//GEN-LAST:event_executeButtonActionPerformed
 
-    private void jButton1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton1ActionPerformed
+    private void compileButtonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_compileButtonActionPerformed
         
-    }//GEN-LAST:event_jButton1ActionPerformed
+    }//GEN-LAST:event_compileButtonActionPerformed
 
-    private void jButton1MouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_jButton1MouseClicked
+    private void compileButtonMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_compileButtonMouseClicked
+        displayError.setText("");
+        taSalida.setText("");
         ANTLRInputStream input = null;
         String s = taEntrada.getText();
         StringBufferInputStream str = new StringBufferInputStream(s);
@@ -182,7 +237,16 @@ public class GUI extends javax.swing.JFrame {
         } catch (RecognitionException ex) {
             displayError.append(ex+"\n");
         }
-    }//GEN-LAST:event_jButton1MouseClicked
+        if(displayError.getText().equals("")){
+           executeButton.setEnabled(true);
+           //System.out.println("Boton ejecutar habilitado");
+        }
+        else{
+            executeButton.setEnabled(false);
+            
+        }
+       
+    }//GEN-LAST:event_compileButtonMouseClicked
 
     /**
      * @param args the command line arguments
@@ -220,9 +284,9 @@ public class GUI extends javax.swing.JFrame {
     }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
+    private javax.swing.JButton compileButton;
     private javax.swing.JTextArea displayError;
-    private javax.swing.JButton jButton1;
-    private javax.swing.JButton jButton2;
+    private javax.swing.JButton executeButton;
     private javax.swing.JLabel jLabel1;
     private javax.swing.JScrollPane jScrollPane1;
     private javax.swing.JScrollPane jScrollPane2;

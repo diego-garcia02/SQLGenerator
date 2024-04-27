@@ -1,17 +1,29 @@
 grammar T;
 
 @header {
+
 import java.util.ArrayList;
 import java.util.List;
+import javax.swing.JTextArea;
 }
 
 @members{   List <Tabla> tablas = new ArrayList<Tabla>();  
              Tabla tablaActual = null;
+        private javax.swing.JTextArea salida = new JTextArea();
+        private javax.swing.JTextArea salidaErrores;
+        
+        
+        public void setSalida(javax.swing.JTextArea _salida){
+            salida = _salida;
+        }
+        public void setSalidaErrores(javax.swing.JTextArea _salidaErrores){
+            salidaErrores = _salidaErrores;
+        }
        
-        public void displayRecognitionException(String[] tokenNames, RecognitionException e){
+        public void displayRecognitionError(String[] tokenNames, RecognitionException e){
             String hdr = getErrorHeader(e);
             String msg = getErrorMessage(e,tokenNames);
-            salida.append("Fijate!!! "+hdr+" "+msg);
+            salidaErrores.append("Fijate!!! "+hdr+" "+msg);
         }
        
         
@@ -19,11 +31,11 @@ import java.util.List;
       
 }
 
-inicio :  construir utilizar tabla+ terminar;
+inicio :  construir manejar tabla+ terminar;
 
 construir : CONSTRUIR ID {salida.append("CREATE DATABASE "+$ID.text+"\n");}; 
 
-utilizar    : UTILIZAR  ID {salida.append("USE DATABASE "+$ID.text+"\n"); };
+manejar    : MANEJAR  ID {salida.append("USE DATABASE "+$ID.text+"\n"); };
 
 // tabla : TABLA ID COMENZAR {} campo+ FINALIZAR {};
 
@@ -46,7 +58,7 @@ tabla    : TABLA ID COMENZAR
                      salida.append("   );   "); 
                   };
 
-campo   : ID  (t=NUMERICO | t=ALFABETICO | t=FECHA) 
+campo   : ID  (t=NUMERICO | t=ALFABETICO | t=FECHA|) 
                 { //aquí hay que agregar código para generar SQL
 
                   if($t.text.equals("letras")){
@@ -56,7 +68,7 @@ campo   : ID  (t=NUMERICO | t=ALFABETICO | t=FECHA)
                   }else{    
                     salida.append(", "+$ID.text+  " DATE\n" );                 
                   }                     
-                    
+                  
                  
                  //el que sigue es código para crear estructura de datos
                   Atributo a  = new Atributo();
@@ -89,7 +101,7 @@ FECHA     : 'fecha'  ;
 TABLA : 'tabla'  ;
 COMENZAR: 'comenzar' ;
 FINALIZAR : 'finalizar'    ;
-UTILIZAR  : 'utilizar'   ;
+MANEJAR  : 'manejar'   ;
 CONSTRUIR : 'construir'  ;
 ID    : ('a'..'z'|'A'..'Z'|'_') ('a'..'z'|'A'..'Z'|'0'..'9'|'_')* ;  
 WS   :(' ' | '\n' | '\t' | '\r')+   {$channel=HIDDEN; } ;  

@@ -1,4 +1,4 @@
-// $ANTLR 3.5.2 T.g 2024-04-24 20:00:34
+// $ANTLR 3.5.2 T.g 2024-04-26 17:18:35
 package sqlgenerator;
 import org.antlr.runtime.*;
 import java.util.Stack;
@@ -14,10 +14,10 @@ public class TLexer extends Lexer {
 	public static final int FECHA=7;
 	public static final int FINALIZAR=8;
 	public static final int ID=9;
-	public static final int NUMERICO=10;
-	public static final int TABLA=11;
-	public static final int TERMINAR=12;
-	public static final int UTILIZAR=13;
+	public static final int MANEJAR=10;
+	public static final int NUMERICO=11;
+	public static final int TABLA=12;
+	public static final int TERMINAR=13;
 	public static final int WS=14;
 
 	// delegates
@@ -40,8 +40,8 @@ public class TLexer extends Lexer {
 		try {
 			int _type = TERMINAR;
 			int _channel = DEFAULT_TOKEN_CHANNEL;
-			// T.g:77:11: ( 'terminar' )
-			// T.g:77:13: 'terminar'
+			// T.g:97:11: ( 'terminar' )
+			// T.g:97:13: 'terminar'
 			{
 			match("terminar"); 
 
@@ -61,8 +61,8 @@ public class TLexer extends Lexer {
 		try {
 			int _type = NUMERICO;
 			int _channel = DEFAULT_TOKEN_CHANNEL;
-			// T.g:78:11: ( 'numerico' )
-			// T.g:78:13: 'numerico'
+			// T.g:98:11: ( 'numerico' )
+			// T.g:98:13: 'numerico'
 			{
 			match("numerico"); 
 
@@ -82,8 +82,8 @@ public class TLexer extends Lexer {
 		try {
 			int _type = ALFABETICO;
 			int _channel = DEFAULT_TOKEN_CHANNEL;
-			// T.g:79:11: ( 'alfabetico' )
-			// T.g:79:13: 'alfabetico'
+			// T.g:99:11: ( 'alfabetico' )
+			// T.g:99:13: 'alfabetico'
 			{
 			match("alfabetico"); 
 
@@ -103,8 +103,8 @@ public class TLexer extends Lexer {
 		try {
 			int _type = FECHA;
 			int _channel = DEFAULT_TOKEN_CHANNEL;
-			// T.g:80:11: ( 'fecha' )
-			// T.g:80:13: 'fecha'
+			// T.g:100:11: ( 'fecha' )
+			// T.g:100:13: 'fecha'
 			{
 			match("fecha"); 
 
@@ -124,8 +124,8 @@ public class TLexer extends Lexer {
 		try {
 			int _type = TABLA;
 			int _channel = DEFAULT_TOKEN_CHANNEL;
-			// T.g:81:7: ( 'tabla' )
-			// T.g:81:9: 'tabla'
+			// T.g:101:7: ( 'tabla' )
+			// T.g:101:9: 'tabla'
 			{
 			match("tabla"); 
 
@@ -145,8 +145,8 @@ public class TLexer extends Lexer {
 		try {
 			int _type = COMENZAR;
 			int _channel = DEFAULT_TOKEN_CHANNEL;
-			// T.g:82:9: ( 'comenzar' )
-			// T.g:82:11: 'comenzar'
+			// T.g:102:9: ( 'comenzar' )
+			// T.g:102:11: 'comenzar'
 			{
 			match("comenzar"); 
 
@@ -166,8 +166,8 @@ public class TLexer extends Lexer {
 		try {
 			int _type = FINALIZAR;
 			int _channel = DEFAULT_TOKEN_CHANNEL;
-			// T.g:83:11: ( 'finalizar' )
-			// T.g:83:13: 'finalizar'
+			// T.g:103:11: ( 'finalizar' )
+			// T.g:103:13: 'finalizar'
 			{
 			match("finalizar"); 
 
@@ -182,15 +182,15 @@ public class TLexer extends Lexer {
 	}
 	// $ANTLR end "FINALIZAR"
 
-	// $ANTLR start "UTILIZAR"
-	public final void mUTILIZAR() throws RecognitionException {
+	// $ANTLR start "MANEJAR"
+	public final void mMANEJAR() throws RecognitionException {
 		try {
-			int _type = UTILIZAR;
+			int _type = MANEJAR;
 			int _channel = DEFAULT_TOKEN_CHANNEL;
-			// T.g:84:11: ( 'utilizar' )
-			// T.g:84:13: 'utilizar'
+			// T.g:104:10: ( 'manejar' )
+			// T.g:104:12: 'manejar'
 			{
-			match("utilizar"); 
+			match("manejar"); 
 
 			}
 
@@ -201,15 +201,15 @@ public class TLexer extends Lexer {
 			// do for sure before leaving
 		}
 	}
-	// $ANTLR end "UTILIZAR"
+	// $ANTLR end "MANEJAR"
 
 	// $ANTLR start "CONSTRUIR"
 	public final void mCONSTRUIR() throws RecognitionException {
 		try {
 			int _type = CONSTRUIR;
 			int _channel = DEFAULT_TOKEN_CHANNEL;
-			// T.g:85:11: ( 'construir' )
-			// T.g:85:13: 'construir'
+			// T.g:105:11: ( 'construir' )
+			// T.g:105:13: 'construir'
 			{
 			match("construir"); 
 
@@ -229,8 +229,8 @@ public class TLexer extends Lexer {
 		try {
 			int _type = ID;
 			int _channel = DEFAULT_TOKEN_CHANNEL;
-			// T.g:86:7: ( ( 'a' .. 'z' | 'A' .. 'Z' | '_' ) ( 'a' .. 'z' | 'A' .. 'Z' | '0' .. '9' | '_' )* )
-			// T.g:86:9: ( 'a' .. 'z' | 'A' .. 'Z' | '_' ) ( 'a' .. 'z' | 'A' .. 'Z' | '0' .. '9' | '_' )*
+			// T.g:106:7: ( ( 'a' .. 'z' | 'A' .. 'Z' | '_' ) ( 'a' .. 'z' | 'A' .. 'Z' | '0' .. '9' | '_' )* )
+			// T.g:106:9: ( 'a' .. 'z' | 'A' .. 'Z' | '_' ) ( 'a' .. 'z' | 'A' .. 'Z' | '0' .. '9' | '_' )*
 			{
 			if ( (input.LA(1) >= 'A' && input.LA(1) <= 'Z')||input.LA(1)=='_'||(input.LA(1) >= 'a' && input.LA(1) <= 'z') ) {
 				input.consume();
@@ -240,7 +240,7 @@ public class TLexer extends Lexer {
 				recover(mse);
 				throw mse;
 			}
-			// T.g:86:33: ( 'a' .. 'z' | 'A' .. 'Z' | '0' .. '9' | '_' )*
+			// T.g:106:33: ( 'a' .. 'z' | 'A' .. 'Z' | '0' .. '9' | '_' )*
 			loop1:
 			while (true) {
 				int alt1=2;
@@ -285,10 +285,10 @@ public class TLexer extends Lexer {
 		try {
 			int _type = WS;
 			int _channel = DEFAULT_TOKEN_CHANNEL;
-			// T.g:87:6: ( ( ' ' | '\\n' | '\\t' | '\\r' )+ )
-			// T.g:87:7: ( ' ' | '\\n' | '\\t' | '\\r' )+
+			// T.g:107:6: ( ( ' ' | '\\n' | '\\t' | '\\r' )+ )
+			// T.g:107:7: ( ' ' | '\\n' | '\\t' | '\\r' )+
 			{
-			// T.g:87:7: ( ' ' | '\\n' | '\\t' | '\\r' )+
+			// T.g:107:7: ( ' ' | '\\n' | '\\t' | '\\r' )+
 			int cnt2=0;
 			loop2:
 			while (true) {
@@ -335,7 +335,7 @@ public class TLexer extends Lexer {
 
 	@Override
 	public void mTokens() throws RecognitionException {
-		// T.g:1:8: ( TERMINAR | NUMERICO | ALFABETICO | FECHA | TABLA | COMENZAR | FINALIZAR | UTILIZAR | CONSTRUIR | ID | WS )
+		// T.g:1:8: ( TERMINAR | NUMERICO | ALFABETICO | FECHA | TABLA | COMENZAR | FINALIZAR | MANEJAR | CONSTRUIR | ID | WS )
 		int alt3=11;
 		alt3 = dfa3.predict(input);
 		switch (alt3) {
@@ -389,28 +389,28 @@ public class TLexer extends Lexer {
 				}
 				break;
 			case 8 :
-				// T.g:1:70: UTILIZAR
+				// T.g:1:70: MANEJAR
 				{
-				mUTILIZAR(); 
+				mMANEJAR(); 
 
 				}
 				break;
 			case 9 :
-				// T.g:1:79: CONSTRUIR
+				// T.g:1:78: CONSTRUIR
 				{
 				mCONSTRUIR(); 
 
 				}
 				break;
 			case 10 :
-				// T.g:1:89: ID
+				// T.g:1:88: ID
 				{
 				mID(); 
 
 				}
 				break;
 			case 11 :
-				// T.g:1:92: WS
+				// T.g:1:91: WS
 				{
 				mWS(); 
 
@@ -423,35 +423,33 @@ public class TLexer extends Lexer {
 
 	protected DFA3 dfa3 = new DFA3(this);
 	static final String DFA3_eotS =
-		"\1\uffff\6\7\2\uffff\33\7\1\55\2\7\1\60\5\7\1\uffff\2\7\1\uffff\13\7\1"+
-		"\103\1\104\2\7\1\107\1\7\1\111\2\uffff\1\7\1\113\1\uffff\1\114\1\uffff"+
-		"\1\115\3\uffff";
+		"\1\uffff\6\7\2\uffff\33\7\1\55\2\7\1\60\5\7\1\uffff\2\7\1\uffff\12\7\1"+
+		"\102\1\103\1\104\2\7\1\107\1\7\3\uffff\1\7\1\112\1\uffff\1\113\1\114\3"+
+		"\uffff";
 	static final String DFA3_eofS =
-		"\116\uffff";
+		"\115\uffff";
 	static final String DFA3_minS =
-		"\1\11\1\141\1\165\1\154\1\145\1\157\1\164\2\uffff\1\162\1\142\1\155\1"+
-		"\146\1\143\1\156\1\155\1\151\1\155\1\154\1\145\1\141\1\150\1\141\1\145"+
-		"\1\163\1\154\1\151\1\141\1\162\1\142\1\141\1\154\1\156\1\164\1\151\1\156"+
-		"\1\60\1\151\1\145\1\60\1\151\1\172\1\162\1\172\1\141\1\uffff\1\143\1\164"+
-		"\1\uffff\1\172\1\141\1\165\1\141\1\162\1\157\1\151\1\141\1\162\1\151\1"+
-		"\162\2\60\1\143\1\162\1\60\1\162\1\60\2\uffff\1\157\1\60\1\uffff\1\60"+
-		"\1\uffff\1\60\3\uffff";
+		"\1\11\1\141\1\165\1\154\1\145\1\157\1\141\2\uffff\1\162\1\142\1\155\1"+
+		"\146\1\143\1\156\1\155\1\156\1\155\1\154\1\145\1\141\1\150\1\141\1\145"+
+		"\1\163\1\145\1\151\1\141\1\162\1\142\1\141\1\154\1\156\1\164\1\152\1\156"+
+		"\1\60\1\151\1\145\1\60\1\151\1\172\1\162\2\141\1\uffff\1\143\1\164\1\uffff"+
+		"\1\172\1\141\1\165\2\162\1\157\1\151\1\141\1\162\1\151\3\60\1\143\1\162"+
+		"\1\60\1\162\3\uffff\1\157\1\60\1\uffff\2\60\3\uffff";
 	static final String DFA3_maxS =
-		"\1\172\1\145\1\165\1\154\1\151\1\157\1\164\2\uffff\1\162\1\142\1\155\1"+
-		"\146\1\143\2\156\1\151\1\155\1\154\1\145\1\141\1\150\1\141\1\145\1\163"+
-		"\1\154\1\151\1\141\1\162\1\142\1\141\1\154\1\156\1\164\1\151\1\156\1\172"+
-		"\1\151\1\145\1\172\1\151\1\172\1\162\1\172\1\141\1\uffff\1\143\1\164\1"+
-		"\uffff\1\172\1\141\1\165\1\141\1\162\1\157\1\151\1\141\1\162\1\151\1\162"+
-		"\2\172\1\143\1\162\1\172\1\162\1\172\2\uffff\1\157\1\172\1\uffff\1\172"+
-		"\1\uffff\1\172\3\uffff";
+		"\1\172\1\145\1\165\1\154\1\151\1\157\1\141\2\uffff\1\162\1\142\1\155\1"+
+		"\146\1\143\3\156\1\155\1\154\1\145\1\141\1\150\1\141\1\145\1\163\1\145"+
+		"\1\151\1\141\1\162\1\142\1\141\1\154\1\156\1\164\1\152\1\156\1\172\1\151"+
+		"\1\145\1\172\1\151\1\172\1\162\2\141\1\uffff\1\143\1\164\1\uffff\1\172"+
+		"\1\141\1\165\2\162\1\157\1\151\1\141\1\162\1\151\3\172\1\143\1\162\1\172"+
+		"\1\162\3\uffff\1\157\1\172\1\uffff\2\172\3\uffff";
 	static final String DFA3_acceptS =
-		"\7\uffff\1\12\1\13\44\uffff\1\5\2\uffff\1\4\22\uffff\1\1\1\2\2\uffff\1"+
-		"\6\1\uffff\1\10\1\uffff\1\7\1\11\1\3";
+		"\7\uffff\1\12\1\13\44\uffff\1\5\2\uffff\1\4\21\uffff\1\10\1\1\1\2\2\uffff"+
+		"\1\6\2\uffff\1\7\1\11\1\3";
 	static final String DFA3_specialS =
-		"\116\uffff}>";
+		"\115\uffff}>";
 	static final String[] DFA3_transitionS = {
 			"\2\10\2\uffff\1\10\22\uffff\1\10\40\uffff\32\7\4\uffff\1\7\1\uffff\1"+
-			"\3\1\7\1\5\2\7\1\4\7\7\1\2\5\7\1\1\1\6\5\7",
+			"\3\1\7\1\5\2\7\1\4\6\7\1\6\1\2\5\7\1\1\6\7",
 			"\1\12\3\uffff\1\11",
 			"\1\13",
 			"\1\14",
@@ -510,21 +508,20 @@ public class TLexer extends Lexer {
 			"\1\77",
 			"\1\100",
 			"\1\101",
-			"\1\102",
+			"\12\7\7\uffff\32\7\4\uffff\1\7\1\uffff\32\7",
 			"\12\7\7\uffff\32\7\4\uffff\1\7\1\uffff\32\7",
 			"\12\7\7\uffff\32\7\4\uffff\1\7\1\uffff\32\7",
 			"\1\105",
 			"\1\106",
 			"\12\7\7\uffff\32\7\4\uffff\1\7\1\uffff\32\7",
 			"\1\110",
+			"",
+			"",
+			"",
+			"\1\111",
 			"\12\7\7\uffff\32\7\4\uffff\1\7\1\uffff\32\7",
 			"",
-			"",
-			"\1\112",
 			"\12\7\7\uffff\32\7\4\uffff\1\7\1\uffff\32\7",
-			"",
-			"\12\7\7\uffff\32\7\4\uffff\1\7\1\uffff\32\7",
-			"",
 			"\12\7\7\uffff\32\7\4\uffff\1\7\1\uffff\32\7",
 			"",
 			"",
@@ -562,7 +559,7 @@ public class TLexer extends Lexer {
 		}
 		@Override
 		public String getDescription() {
-			return "1:1: Tokens : ( TERMINAR | NUMERICO | ALFABETICO | FECHA | TABLA | COMENZAR | FINALIZAR | UTILIZAR | CONSTRUIR | ID | WS );";
+			return "1:1: Tokens : ( TERMINAR | NUMERICO | ALFABETICO | FECHA | TABLA | COMENZAR | FINALIZAR | MANEJAR | CONSTRUIR | ID | WS );";
 		}
 	}
 

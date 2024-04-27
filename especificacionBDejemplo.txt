@@ -1,5 +1,5 @@
 construir fruteria
-utilizar fruteria
+manejar fruteria
   tabla frutas
     comenzar
        precio numerico

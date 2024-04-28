@@ -9,6 +9,11 @@ import java.awt.Image;
 import java.awt.Insets;
 import java.io.IOException;
 import java.io.StringBufferInputStream;
+import java.sql.Connection;
+import java.sql.DriverManager;
+import java.sql.SQLException;
+import java.sql.Statement;
+import java.util.Arrays;
 import java.util.logging.Level;
 import java.util.logging.Logger;
 import javax.imageio.ImageIO;
@@ -209,7 +214,45 @@ public class GUI extends javax.swing.JFrame {
     }// </editor-fold>//GEN-END:initComponents
 
     private void executeButtonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_executeButtonActionPerformed
-       
+       String consulta = taSalida.getText();
+        String sentencias[] = consulta.split(";");
+        
+        int numFin = 0;
+        
+        for(int i = 0; i < sentencias.length; i++) {
+            if (!sentencias[i].trim().isEmpty()) {
+                sentencias[numFin] = sentencias[i];
+                numFin++;
+            }
+        }
+        
+        String senFin[] = Arrays.copyOf(sentencias, numFin);
+        
+        // Conexion hacia la base de datos
+        
+        String conection = "jdbc:mysql://localhost:3306/";
+        
+        try {
+            Class.forName("com.mysql.cj.jdbc.Driver");
+            Connection con = DriverManager.getConnection(conection, "root", null);
+            Statement st = con.createStatement();
+                    
+            for(String sentencia : senFin) {
+                try {
+                    st.execute(sentencia.trim());
+                } catch (SQLException e) {
+                    displayError.append("Error al realizar la consulta: \n" + e.getMessage());
+                }
+            }
+            con.close();
+            
+            displayError.append("Base de datos creada con exito\n Exit code 0");
+            
+        } catch(SQLException e) {
+            displayError.append("Error al conectar a la base de datos:\n" + e.getMessage() + "\n");
+        } catch (ClassNotFoundException ex) {
+            Logger.getLogger(GUI.class.getName()).log(Level.SEVERE, null, ex);
+        } 
     }//GEN-LAST:event_executeButtonActionPerformed
 
     private void compileButtonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_compileButtonActionPerformed

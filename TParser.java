@@ -1,6 +1,6 @@
-// $ANTLR 3.5.2 T.g 2024-04-26 17:18:35
-
+// $ANTLR 3.5.2 T.g 2024-04-28 14:33:04
 package sqlgenerator;
+
 import java.util.ArrayList;
 import java.util.List;
 import javax.swing.JTextArea;
@@ -15,7 +15,7 @@ import java.util.ArrayList;
 public class TParser extends Parser {
 	public static final String[] tokenNames = new String[] {
 		"<invalid>", "<EOR>", "<DOWN>", "<UP>", "ALFABETICO", "COMENZAR", "CONSTRUIR", 
-		"FECHA", "FINALIZAR", "ID", "MANEJAR", "NUMERICO", "TABLA", "TERMINAR", 
+		"FECHA", "FINALIZAR", "FKEY", "ID", "MANEJAR", "NUMERICO", "TABLA", "TERMINAR", 
 		"WS"
 	};
 	public static final int EOF=-1;
@@ -24,12 +24,13 @@ public class TParser extends Parser {
 	public static final int CONSTRUIR=6;
 	public static final int FECHA=7;
 	public static final int FINALIZAR=8;
-	public static final int ID=9;
-	public static final int MANEJAR=10;
-	public static final int NUMERICO=11;
-	public static final int TABLA=12;
-	public static final int TERMINAR=13;
-	public static final int WS=14;
+	public static final int FKEY=9;
+	public static final int ID=10;
+	public static final int MANEJAR=11;
+	public static final int NUMERICO=12;
+	public static final int TABLA=13;
+	public static final int TERMINAR=14;
+	public static final int WS=15;
 
 	// delegates
 	public Parser[] getDelegates() {
@@ -51,9 +52,8 @@ public class TParser extends Parser {
 
 	   List <Tabla> tablas = new ArrayList<Tabla>();  
 	             Tabla tablaActual = null;
-	        private javax.swing.JTextArea salida;
+	        private javax.swing.JTextArea salida = new JTextArea();
 	        private javax.swing.JTextArea salidaErrores;
-                private javax.swing.JButton executeButton;
 	        
 	        
 	        public void setSalida(javax.swing.JTextArea _salida){
@@ -61,13 +61,12 @@ public class TParser extends Parser {
 	        }
 	        public void setSalidaErrores(javax.swing.JTextArea _salidaErrores){
 	            salidaErrores = _salidaErrores;
-	        }                           
+	        }
 	       
 	        public void displayRecognitionError(String[] tokenNames, RecognitionException e){
 	            String hdr = getErrorHeader(e);
 	            String msg = getErrorMessage(e,tokenNames);
-	            salidaErrores.append("Fijate!!! "+hdr+" "+msg+"\n");
-                   
+	            salidaErrores.append("Fijate!!! "+hdr+" "+msg);
 	        }
 	       
 	        
@@ -130,7 +129,7 @@ public class TParser extends Parser {
 		catch (RecognitionException re) {
 			reportError(re);
 			recover(input,re);
-		}catch(Exception e){
+		}catch (Exception e){
                     salidaErrores.append(e.getMessage()+"\n");
                 }
 		finally {
@@ -152,15 +151,14 @@ public class TParser extends Parser {
 			{
 			match(input,CONSTRUIR,FOLLOW_CONSTRUIR_in_construir37); 
 			ID1=(Token)match(input,ID,FOLLOW_ID_in_construir39); 
-			salida.append("CREATE DATABASE "+(ID1!=null?ID1.getText():null)+"\n");
+			salida.append("CREATE DATABASE "+(ID1!=null?ID1.getText():null)+";\n");
 			}
 
 		}
 		catch (RecognitionException re) {
 			reportError(re);
 			recover(input,re);
-		}
-                catch(Exception e){
+		}catch (Exception e){
                     salidaErrores.append(e.getMessage()+"\n");
                 }
 		finally {
@@ -182,15 +180,14 @@ public class TParser extends Parser {
 			{
 			match(input,MANEJAR,FOLLOW_MANEJAR_in_manejar53); 
 			ID2=(Token)match(input,ID,FOLLOW_ID_in_manejar56); 
-			salida.append("USE DATABASE "+(ID2!=null?ID2.getText():null)+"\n"); 
+			salida.append("USE "+(ID2!=null?ID2.getText():null)+";\n"); 
 			}
 
 		}
 		catch (RecognitionException re) {
 			reportError(re);
 			recover(input,re);
-		}
-                catch(Exception e){
+		}catch (Exception e){
                     salidaErrores.append(e.getMessage()+"\n");
                 }
 		finally {
@@ -216,7 +213,7 @@ public class TParser extends Parser {
 			 
 			      salida.append("CREATE TABLE "+(ID3!=null?ID3.getText():null)+"\n" );       
 			                    //código para generar SQL
-			      salida.append(" ("+(ID3!=null?ID3.getText():null)+"_key INTEGER AUTOINCREMENT NOT NULL\n"); 
+			      salida.append(" ("+(ID3!=null?ID3.getText():null)+"_key INTEGER AUTO_INCREMENT PRIMARY KEY\n"); 
 			                     //código para crear estructura de datos
 			      
 			                        Tabla t = new Tabla();
@@ -264,7 +261,7 @@ public class TParser extends Parser {
 		catch (RecognitionException re) {
 			reportError(re);
 			recover(input,re);
-		}catch(Exception e){
+		}catch (Exception e){
                     salidaErrores.append(e.getMessage()+"\n");
                 }
 		finally {
@@ -276,17 +273,17 @@ public class TParser extends Parser {
 
 
 	// $ANTLR start "campo"
-	// T.g:61:1: campo : ID (t= NUMERICO |t= ALFABETICO |t= FECHA |) ;
+	// T.g:61:1: campo : ID (t= NUMERICO |t= ALFABETICO |t= FECHA |t= FKEY ) ;
 	public final void campo() throws RecognitionException {
 		Token t=null;
 		Token ID4=null;
 
 		try {
-			// T.g:61:9: ( ID (t= NUMERICO |t= ALFABETICO |t= FECHA |) )
-			// T.g:61:11: ID (t= NUMERICO |t= ALFABETICO |t= FECHA |)
+			// T.g:61:9: ( ID (t= NUMERICO |t= ALFABETICO |t= FECHA |t= FKEY ) )
+			// T.g:61:11: ID (t= NUMERICO |t= ALFABETICO |t= FECHA |t= FKEY )
 			{
 			ID4=(Token)match(input,ID,FOLLOW_ID_in_campo141); 
-			// T.g:61:15: (t= NUMERICO |t= ALFABETICO |t= FECHA |)
+			// T.g:61:15: (t= NUMERICO |t= ALFABETICO |t= FECHA |t= FKEY )
 			int alt3=4;
 			switch ( input.LA(1) ) {
 			case NUMERICO:
@@ -304,8 +301,7 @@ public class TParser extends Parser {
 				alt3=3;
 				}
 				break;
-			case FINALIZAR:
-			case ID:
+			case FKEY:
 				{
 				alt3=4;
 				}
@@ -335,8 +331,9 @@ public class TParser extends Parser {
 					}
 					break;
 				case 4 :
-					// T.g:61:52: 
+					// T.g:61:53: t= FKEY
 					{
+					t=(Token)match(input,FKEY,FOLLOW_FKEY_in_campo164); 
 					}
 					break;
 
@@ -344,13 +341,35 @@ public class TParser extends Parser {
 
 			 //aquí hay que agregar código para generar SQL
 
-			                  if((t!=null?t.getText():null).equals("letras")){
-			                     salida.append(", "+(ID4!=null?ID4.getText():null) + " VARCHAR(300)\n" ); 
-			                  }else if((t!=null?t.getText():null).equals("numeros")){
-			                    salida.append(", "+(ID4!=null?ID4.getText():null) + " DOUBLE\n" ); 
-			                  }else{    
-			                    salida.append(", "+(ID4!=null?ID4.getText():null)+  " DATE\n" );                 
-			                  }                     
+			                  if((t!=null?t.getText():null).equals("alfabetico")){
+			                    salida.append(", "+(ID4!=null?ID4.getText():null) + " VARCHAR(300)\n" ); 
+			                  }else if((t!=null?t.getText():null).equals("numerico")){
+			                    salida.append(", "+(ID4!=null?ID4.getText():null) + " DOUBLE\n" );
+			                  }else if((t!=null?t.getText():null).equals("fecha")){
+			                    salida.append(", "+(ID4!=null?ID4.getText():null) + " DATE\n" );
+			                  }else{
+			                    String[] parts = (t!=null?t.getText():null).split(" ");
+			                    if (parts.length != 3) {
+			                        throw new RuntimeException("Declaración de llave foránea inválida: " + (t!=null?t.getText():null));
+			                    }
+			                    String referencedTableName = parts[2];
+			                      boolean existingTable = false;
+					      for(Tabla element:tablas){
+				              if(element.nombre.equals(referencedTableName)){
+						     existingTable = true;                                                    
+			                             break;
+				                 }
+				              }
+
+					     if(existingTable){
+			                      salida.append(", "+(ID4!=null?ID4.getText():null) + " INT\n" );
+			                      salida.append(", FOREIGN KEY (" + (ID4!=null?ID4.getText():null) + ") REFERENCES " + referencedTableName + "(" + referencedTableName + "_key)\n");  
+			                      }else{
+			                        salidaErrores.append("La tabla "+referencedTableName+" no existe. Favor de crearla para generar correctamente el SQL\n");
+			                       }
+						                   
+			                   
+			                  }                    
 			                  
 			                 
 			                 //el que sigue es código para crear estructura de datos
@@ -365,7 +384,7 @@ public class TParser extends Parser {
 		catch (RecognitionException re) {
 			reportError(re);
 			recover(input,re);
-                }catch(Exception e){
+		}catch (Exception e){
                     salidaErrores.append(e.getMessage()+"\n");
                 }
 		finally {
@@ -377,13 +396,13 @@ public class TParser extends Parser {
 
 
 	// $ANTLR start "terminar"
-	// T.g:81:1: terminar : TERMINAR ;
+	// T.g:103:1: terminar : TERMINAR ;
 	public final void terminar() throws RecognitionException {
 		try {
-			// T.g:81:11: ( TERMINAR )
-			// T.g:81:13: TERMINAR
+			// T.g:103:11: ( TERMINAR )
+			// T.g:103:13: TERMINAR
 			{
-			match(input,TERMINAR,FOLLOW_TERMINAR_in_terminar190); 
+			match(input,TERMINAR,FOLLOW_TERMINAR_in_terminar195); 
 
 			              for (int i=0; i<tablas.size(); i++)
 			                   { 
@@ -405,7 +424,7 @@ public class TParser extends Parser {
 		catch (RecognitionException re) {
 			reportError(re);
 			recover(input,re);
-		}catch(Exception e){
+		}catch (Exception e){
                     salidaErrores.append(e.getMessage()+"\n");
                 }
 		finally {
@@ -418,22 +437,23 @@ public class TParser extends Parser {
 
 
 
-	public static final BitSet FOLLOW_construir_in_inicio22 = new BitSet(new long[]{0x0000000000000400L});
-	public static final BitSet FOLLOW_manejar_in_inicio24 = new BitSet(new long[]{0x0000000000001000L});
-	public static final BitSet FOLLOW_tabla_in_inicio26 = new BitSet(new long[]{0x0000000000003000L});
+	public static final BitSet FOLLOW_construir_in_inicio22 = new BitSet(new long[]{0x0000000000000800L});
+	public static final BitSet FOLLOW_manejar_in_inicio24 = new BitSet(new long[]{0x0000000000002000L});
+	public static final BitSet FOLLOW_tabla_in_inicio26 = new BitSet(new long[]{0x0000000000006000L});
 	public static final BitSet FOLLOW_terminar_in_inicio29 = new BitSet(new long[]{0x0000000000000002L});
-	public static final BitSet FOLLOW_CONSTRUIR_in_construir37 = new BitSet(new long[]{0x0000000000000200L});
+	public static final BitSet FOLLOW_CONSTRUIR_in_construir37 = new BitSet(new long[]{0x0000000000000400L});
 	public static final BitSet FOLLOW_ID_in_construir39 = new BitSet(new long[]{0x0000000000000002L});
-	public static final BitSet FOLLOW_MANEJAR_in_manejar53 = new BitSet(new long[]{0x0000000000000200L});
+	public static final BitSet FOLLOW_MANEJAR_in_manejar53 = new BitSet(new long[]{0x0000000000000400L});
 	public static final BitSet FOLLOW_ID_in_manejar56 = new BitSet(new long[]{0x0000000000000002L});
-	public static final BitSet FOLLOW_TABLA_in_tabla72 = new BitSet(new long[]{0x0000000000000200L});
+	public static final BitSet FOLLOW_TABLA_in_tabla72 = new BitSet(new long[]{0x0000000000000400L});
 	public static final BitSet FOLLOW_ID_in_tabla74 = new BitSet(new long[]{0x0000000000000020L});
-	public static final BitSet FOLLOW_COMENZAR_in_tabla76 = new BitSet(new long[]{0x0000000000000200L});
-	public static final BitSet FOLLOW_campo_in_tabla111 = new BitSet(new long[]{0x0000000000000300L});
+	public static final BitSet FOLLOW_COMENZAR_in_tabla76 = new BitSet(new long[]{0x0000000000000400L});
+	public static final BitSet FOLLOW_campo_in_tabla111 = new BitSet(new long[]{0x0000000000000500L});
 	public static final BitSet FOLLOW_FINALIZAR_in_tabla128 = new BitSet(new long[]{0x0000000000000002L});
-	public static final BitSet FOLLOW_ID_in_campo141 = new BitSet(new long[]{0x0000000000000892L});
+	public static final BitSet FOLLOW_ID_in_campo141 = new BitSet(new long[]{0x0000000000001290L});
 	public static final BitSet FOLLOW_NUMERICO_in_campo147 = new BitSet(new long[]{0x0000000000000002L});
 	public static final BitSet FOLLOW_ALFABETICO_in_campo153 = new BitSet(new long[]{0x0000000000000002L});
 	public static final BitSet FOLLOW_FECHA_in_campo159 = new BitSet(new long[]{0x0000000000000002L});
-	public static final BitSet FOLLOW_TERMINAR_in_terminar190 = new BitSet(new long[]{0x0000000000000002L});
+	public static final BitSet FOLLOW_FKEY_in_campo164 = new BitSet(new long[]{0x0000000000000002L});
+	public static final BitSet FOLLOW_TERMINAR_in_terminar195 = new BitSet(new long[]{0x0000000000000002L});
 }

@@ -1,0 +1,23 @@
+construir fruteria
+manejar fruteria
+tabla frutas
+comenzar
+precio numerico
+nombre alfabetico
+caducidad fecha
+categoria alfabetico
+finalizar
+tabla verduras
+comenzar
+nombre alfabetico
+precio numerico
+nutrientes alfabetico
+finalizar
+tabla inventario
+comenzar
+cantidad numerico
+fruta_id heredada de frutas 
+verdura_id heredada de verduras
+finalizar
+terminar
+

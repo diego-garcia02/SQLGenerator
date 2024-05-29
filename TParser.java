@@ -54,7 +54,7 @@ public class TParser extends Parser {
 	             Tabla tablaActual = null;
 	        private javax.swing.JTextArea salida = new JTextArea();
 	        private javax.swing.JTextArea salidaErrores;
-	        
+	        private Prog_CrearComponentesDinamicamente comp = null;
 	        
 	        public void setSalida(javax.swing.JTextArea _salida){
 	            salida = _salida;
@@ -62,6 +62,10 @@ public class TParser extends Parser {
 	        public void setSalidaErrores(javax.swing.JTextArea _salidaErrores){
 	            salidaErrores = _salidaErrores;
 	        }
+                
+                public String getFrameStructure(){
+                    return comp.getFrameStructure();
+                }
 	       
 	        public void displayRecognitionError(String[] tokenNames, RecognitionException e){
 	            String hdr = getErrorHeader(e);
@@ -404,7 +408,7 @@ public class TParser extends Parser {
 			{
 			match(input,TERMINAR,FOLLOW_TERMINAR_in_terminar195); 
 
-			              for (int i=0; i<tablas.size(); i++)
+			              /*for (int i=0; i<tablas.size(); i++)
 			                   { 
 			                     System.out.println("\nTabla: "+tablas.get(i).nombre);
 
@@ -415,11 +419,14 @@ public class TParser extends Parser {
 			                    System.out.print("**Atributo:  "+atribs.get(j).nombreAtributo);
 			                     System.out.println(" \t**TipoAtrib: "+atribs.get(j).tipoAtributo);
 			                           }
-			                    }
+			                    }*/
 
 			                
 			}
-
+                     DSgeneration generator= new DSgeneration(tablas); 
+                     comp = new Prog_CrearComponentesDinamicamente(generator);
+                     //salidaErrores.append("Estructura de datos generada correctamente");
+                     
 		}
 		catch (RecognitionException re) {
 			reportError(re);

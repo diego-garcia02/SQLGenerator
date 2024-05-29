@@ -7,6 +7,9 @@ package sqlgenerator;
 import java.awt.Color;
 import java.awt.Image;
 import java.awt.Insets;
+import java.io.BufferedWriter;
+import java.io.File;
+import java.io.FileWriter;
 import java.io.IOException;
 import java.io.StringBufferInputStream;
 import java.sql.Connection;
@@ -16,11 +19,7 @@ import java.sql.Statement;
 import java.util.Arrays;
 import java.util.logging.Level;
 import java.util.logging.Logger;
-import javax.imageio.ImageIO;
-import javax.swing.BorderFactory;
 import javax.swing.ImageIcon;
-import javax.swing.JButton;
-import javax.swing.plaf.ScrollBarUI;
 import javax.swing.plaf.basic.BasicScrollBarUI;
 import org.antlr.runtime.ANTLRInputStream;
 import org.antlr.runtime.CommonTokenStream;
@@ -34,6 +33,7 @@ public class GUI extends javax.swing.JFrame {
     /**
      * Creates new form GUI
      */
+    private String frameStructure;
     public GUI() {
        
        
@@ -92,6 +92,7 @@ public class GUI extends javax.swing.JFrame {
         displayError = new javax.swing.JTextArea();
         compileButton = new javax.swing.JButton();
         executeButton = new javax.swing.JButton();
+        generateFrameButton = new javax.swing.JButton();
 
         jTextArea3.setColumns(20);
         jTextArea3.setRows(5);
@@ -168,6 +169,30 @@ public class GUI extends javax.swing.JFrame {
             }
         });
 
+        generateFrameButton.setEnabled(false);
+        generateFrameButton.setBackground(new java.awt.Color(204, 204, 204));
+        generateFrameButton.setFont(new java.awt.Font("Showcard Gothic", 0, 12)); // NOI18N
+        generateFrameButton.setText("GENERAR FRAMES");
+        generateFrameButton.setBorder(javax.swing.BorderFactory.createBevelBorder(javax.swing.border.BevelBorder.RAISED));
+        try {
+            ImageIcon icon = new ImageIcon("C:\\LyAII\\Unidad 2\\engranajes.png");
+            Image img = icon.getImage().getScaledInstance(50,50, Image.SCALE_DEFAULT);
+            compileButton.setIcon(new ImageIcon(img));
+        } catch (Exception ex) {
+            System.out.println(ex);
+        }
+        compileButton.setMargin(new Insets(0,0,0,0));
+        generateFrameButton.addMouseListener(new java.awt.event.MouseAdapter() {
+            public void mouseClicked(java.awt.event.MouseEvent evt) {
+                generateFrameButtonMouseClicked(evt);
+            }
+        });
+        generateFrameButton.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                generateFrameButtonActionPerformed(evt);
+            }
+        });
+
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
         getContentPane().setLayout(layout);
         layout.setHorizontalGroup(
@@ -186,22 +211,30 @@ public class GUI extends javax.swing.JFrame {
                                 .addGap(18, 18, 18)
                                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                                     .addComponent(compileButton, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                                    .addComponent(executeButton, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
-                                .addGap(18, 18, 18)
-                                .addComponent(jScrollPane2, javax.swing.GroupLayout.PREFERRED_SIZE, 194, javax.swing.GroupLayout.PREFERRED_SIZE)))
+                                    .addComponent(executeButton, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                                    .addComponent(generateFrameButton, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+                                .addGap(27, 27, 27)
+                                .addComponent(jScrollPane2, javax.swing.GroupLayout.PREFERRED_SIZE, 185, javax.swing.GroupLayout.PREFERRED_SIZE)))
                         .addGap(17, 17, 17))))
         );
         layout.setVerticalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(layout.createSequentialGroup()
-                .addGap(23, 23, 23)
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addComponent(jScrollPane2)
-                    .addComponent(jScrollPane1)
                     .addGroup(layout.createSequentialGroup()
-                        .addComponent(compileButton, javax.swing.GroupLayout.PREFERRED_SIZE, 93, javax.swing.GroupLayout.PREFERRED_SIZE)
-                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
-                        .addComponent(executeButton, javax.swing.GroupLayout.DEFAULT_SIZE, 93, Short.MAX_VALUE)))
+                        .addGap(11, 11, 11)
+                        .addComponent(compileButton, javax.swing.GroupLayout.PREFERRED_SIZE, 65, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                        .addComponent(generateFrameButton, javax.swing.GroupLayout.PREFERRED_SIZE, 65, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                        .addComponent(executeButton, javax.swing.GroupLayout.PREFERRED_SIZE, 62, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addGap(0, 12, Short.MAX_VALUE))
+                    .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, layout.createSequentialGroup()
+                        .addContainerGap()
+                        .addComponent(jScrollPane1))
+                    .addGroup(layout.createSequentialGroup()
+                        .addContainerGap()
+                        .addComponent(jScrollPane2)))
                 .addGap(18, 18, 18)
                 .addComponent(jLabel1)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
@@ -282,14 +315,38 @@ public class GUI extends javax.swing.JFrame {
         }
         if(displayError.getText().equals("")){
            executeButton.setEnabled(true);
-           //System.out.println("Boton ejecutar habilitado");
+           generateFrameButton.setEnabled(true);
+           frameStructure = parser.getFrameStructure();
+                      //System.out.println("Boton ejecutar habilitado");
         }
         else{
             executeButton.setEnabled(false);
-            
+            generateFrameButton.setEnabled(false);
         }
        
     }//GEN-LAST:event_compileButtonMouseClicked
+
+    private void generateFrameButtonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_generateFrameButtonActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_generateFrameButtonActionPerformed
+
+    private void generateFrameButtonMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_generateFrameButtonMouseClicked
+        String ruta = "C:\\Users\\dgflo\\OneDrive - Instituto Tecnológico de Morelia\\Documentos\\NetBeansProjects\\SQLGenerator\\src\\sqlgenerator\\EstructuraFrame.java";
+        File file = new File(ruta);
+        try {
+            FileWriter filewriter = new FileWriter(file.getAbsoluteFile());
+            BufferedWriter output = new BufferedWriter(filewriter);
+            output.write(frameStructure);
+            output.close();
+            System.out.println("Escritura del archivo finalizada");
+
+        } catch (IOException ex) {
+            Logger.getLogger(GUI.class.getName()).log(Level.SEVERE, null, ex);
+        }
+        String[] args = {""};
+        EstructuraFrame.main(args);
+
+    }//GEN-LAST:event_generateFrameButtonMouseClicked
 
     /**
      * @param args the command line arguments
@@ -330,6 +387,7 @@ public class GUI extends javax.swing.JFrame {
     private javax.swing.JButton compileButton;
     private javax.swing.JTextArea displayError;
     private javax.swing.JButton executeButton;
+    private javax.swing.JButton generateFrameButton;
     private javax.swing.JLabel jLabel1;
     private javax.swing.JScrollPane jScrollPane1;
     private javax.swing.JScrollPane jScrollPane2;
